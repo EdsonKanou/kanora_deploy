@@ -2,6 +2,26 @@
 // KANORA — Données centralisées (modifier ici = tout se met à jour)
 // ============================================================
 
+export const SITE = {
+  url: "https://kanora.studio",
+  email: "edsonkanou1@gmail.com",
+  whatsapp: "33624478680",
+  whatsappLabel: "+33 6 24 47 86 80",
+  places: "Paris · Yaoundé",
+};
+
+// Ajoute l'adresse complète d'un profil pour l'afficher dans le pied de page.
+export const SOCIALS = [
+  { label: "Instagram", href: "" },
+  { label: "LinkedIn",  href: "" },
+  { label: "X",         href: "" },
+  { label: "Behance",   href: "" },
+];
+
+// Passe à true quand les chiffres et les avis ci-dessous sont confirmés.
+export const SHOW_STATS = false;
+export const SHOW_TESTIMONIALS = false;
+
 export const NAV_LINKS = [
   { label: "Accueil",   href: "/" },
   { label: "Services",  href: "/services" },
@@ -47,7 +67,61 @@ export const STATS = [
   { value: 7, suffix: "+", label: "Pays servis" },
 ];
 
-export const PROJECTS = [
+export type Project = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  tags: string[];
+  images: { src: string; alt: string }[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "vision-cargo",
+    name: "Vision Cargo",
+    category: "Communication de marque",
+    description:
+      "Une ligne visuelle vert et jaune pour un transporteur de colis entre la Chine et le Cameroun : tarifs, contacts et rendez-vous de la semaine.",
+    tags: ["Réseaux sociaux", "Direction artistique"],
+    images: [
+      { src: "/projects/Vision3.jpg", alt: "Visuel Vision Cargo « Bonne semaine » avec deux personnes souriantes" },
+      { src: "/projects/Vision1.jpg", alt: "Visuel Vision Cargo « Bon week-end » avec une employée d'entrepôt" },
+      { src: "/projects/Vision4.jpg", alt: "Visuel Vision Cargo « Contactez nous » avec un homme au téléphone" },
+      { src: "/projects/Vision2.jpg", alt: "Grille tarifaire Vision Cargo" },
+    ],
+  },
+  {
+    id: "camertech-europe",
+    name: "Camer'Tech Europe",
+    category: "Communication événementielle",
+    description:
+      "L'affiche d'un entretien en ligne sur la préparation aux entretiens d'embauche : intervenant, programme et inscription en un coup d'œil.",
+    tags: ["Événement", "Affiche"],
+    images: [{ src: "/projects/Camer1.jpg", alt: "Affiche Camer'Tech Europe « Entretien exclusif »" }],
+  },
+  {
+    id: "maillots-lions",
+    name: "Maillots des Lions",
+    category: "Campagne produit",
+    description:
+      "Une mise en scène de produit pour la vente de maillots du Cameroun en Belgique, en France et en Allemagne.",
+    tags: ["Affiche produit", "Vente"],
+    images: [{ src: "/projects/Maillot.jpg", alt: "Affiche de vente de maillots du Cameroun" }],
+  },
+  {
+    id: "as-international",
+    name: "AS International",
+    category: "Campagne de Noël",
+    description:
+      "Une promotion de fin d'année pour une boutique de perruques installée à Yaoundé.",
+    tags: ["Campagne saisonnière", "Réseaux sociaux"],
+    images: [{ src: "/projects/AS.jpg", alt: "Affiche de Noël AS International « Une femme, une perruque »" }],
+  },
+];
+
+// Anciennes fiches, non affichées : textes ou visuels à confirmer.
+export const PROJECTS_DRAFT = [
   {
     id: "nova-fintech",
 
@@ -230,11 +304,16 @@ export const TESTIMONIALS_WITH_PHOTOS = [
 // Sans logo : laisse logo: "" → affichage textuel automatique
 // ============================================================
 export const TRUSTED_BY = [
-  { name: "As INTERNATIONAL",    sector: "Fintech",      logo: "/logos/AS.jpg" },
-  { name: "AfriTech Summit", sector: "Événement",    logo: "/logos/Camertech.jpg" },
-  { name: "Maison Verde",    sector: "Gastronomie",  logo: "/logos/Vision.jpg" },
-  { name: "TechFlow",        sector: "SaaS",         logo: "" },
-  { name: "LaunchKit",       sector: "Startup",      logo: "" },
-  { name: "Analytics AI",    sector: "Intelligence", logo: "" },
-  // Ajoute tes vrais clients ici
+  { name: "Vision Cargo",      logo: "/logos/Vision.jpg" },
+  { name: "Camer'Tech Europe", logo: "/logos/Camertech.jpg" },
+  { name: "AS International",  logo: "/logos/AS.jpg" },
+];
+
+// Clients cités dans l'ancienne version, non affichés : à confirmer.
+export const TRUSTED_BY_DRAFT = [
+  { name: "AfriTech Summit", sector: "Événement" },
+  { name: "Maison Verde",    sector: "Gastronomie" },
+  { name: "TechFlow",        sector: "SaaS" },
+  { name: "LaunchKit",       sector: "Startup" },
+  { name: "Analytics AI",    sector: "Intelligence" },
 ];

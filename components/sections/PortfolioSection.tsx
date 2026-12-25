@@ -1,274 +1,49 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { PROJECTS, type Project } from "@/data/content";
+import { Button } from "@/components/ui/index";
 
-import { PROJECTS } from "@/data/content";
+function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+  const images = wide ? project.images.slice(0, 2) : project.images.slice(0, 1);
 
-import {
-  SectionTag,
-  FadeUp,
-  StaggerContainer,
-  StaggerItem,
-  Button,
-} from "@/components/ui/index";
-
-/* =========================================================
-   PROJECT CARD
-========================================================= */
-
-function ProjectCard({
-  project,
-  featured = false,
-}: {
-  project: (typeof PROJECTS)[0];
-  featured?: boolean;
-}) {
   return (
-    <motion.article
-      whileHover={{
-        y: -8,
-        transition: {
-          duration: 0.35,
-          ease: "easeOut",
-        },
-      }}
-      className="
-        group
-        overflow-hidden
-        rounded-[28px]
-        border
-        border-white/10
-        bg-white/[0.03]
-        backdrop-blur-xl
-        transition-all
-        duration-500
-        hover:border-white/20
-        hover:shadow-[0_0_80px_-20px_rgba(124,108,255,0.25)]
-      "
-    >
-      {/* =====================================================
-          IMAGE
-      ===================================================== */}
-
-      <div
-        className="relative overflow-hidden"
-        style={{
-          height: featured ? 420 : 280,
-        }}
-      >
-        <Image
-          src={project.image ?? "/placeholder.jpg"}
-          alt={project.name}
-          fill
-          priority={featured}
-          loading={featured ? "eager" : "lazy"}
-          className="
-            object-cover
-            transition-transform
-            duration-[1400ms]
-            ease-out
-            group-hover:scale-105
-          "
-        />
-
-        {/* Overlay */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-black/85
-            via-black/20
-            to-transparent
-          "
-        />
-
-        {/* Glow */}
-        <div
-          className="
-            absolute
-            inset-0
-            opacity-0
-            transition-opacity
-            duration-700
-            group-hover:opacity-100
-            bg-[radial-gradient(circle_at_center,rgba(124,108,255,0.18),transparent_70%)]
-          "
-        />
-
-        {/* Content */}
-        <div
-          className="
-            absolute
-            bottom-0
-            left-0
-            z-10
-            w-full
-            p-7
-          "
-        >
-          <p
-            className="
-              mb-3
-              text-[11px]
-              uppercase
-              tracking-[0.22em]
-              text-white/50
-            "
-          >
-            {project.category}
-          </p>
-
-          <h3
-            className="
-              font-syne
-              text-3xl
-              font-extrabold
-              tracking-[-0.04em]
-              text-white
-            "
-          >
-            {project.name}
-          </h3>
-
-          <p
-            className="
-              mt-2
-              text-sm
-              text-white/70
-            "
-          >
-            {project.subtitle}
-          </p>
-        </div>
+    <Link href={`/portfolio#${project.id}`} className={`reveal group block ${wide ? "md:col-span-3" : ""}`}>
+      <div className={`grid gap-3 overflow-hidden rounded-2xl ${wide ? "grid-cols-2 md:gap-6" : ""}`}>
+        {images.map((img) => (
+          <div key={img.src} className="aspect-square overflow-hidden rounded-2xl bg-surface">
+            <Image
+              src={img.src}
+              alt={img.alt}
+              width={1080}
+              height={1080}
+              sizes={wide ? "(min-width: 1344px) 600px, 50vw" : "(min-width: 768px) 33vw, 100vw"}
+              className="size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+            />
+          </div>
+        ))}
       </div>
-
-      {/* =====================================================
-          INFO
-      ===================================================== */}
-
-      <div className="p-7">
-
-        <p
-          className="
-            text-[15px]
-            leading-[1.8]
-            text-white/60
-          "
-        >
-          {project.description}
-        </p>
-
-        {/* Tags */}
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="
-                rounded-full
-                border
-                border-white/10
-                bg-white/[0.03]
-                px-3
-                py-1.5
-                text-[11px]
-                uppercase
-                tracking-[0.08em]
-                text-white/50
-                backdrop-blur-xl
-              "
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-2xl decoration-2 underline-offset-4 group-hover:underline">{project.name}</h3>
+        <p className="text-muted">{project.category}</p>
       </div>
-    </motion.article>
+    </Link>
   );
 }
 
-/* =========================================================
-   PORTFOLIO SECTION
-========================================================= */
-
 export default function PortfolioSection() {
-  const [featured, ...rest] = PROJECTS;
+  const [first, ...rest] = PROJECTS;
 
   return (
-    <section className="section-pad bg-[#0A0A0A]">
-
-      <div className="container-k">
-
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
-        <div
-          className="
-            mb-16
-            flex
-            flex-col
-            gap-6
-            md:flex-row
-            md:items-end
-            md:justify-between
-          "
-        >
-          <FadeUp>
-            <SectionTag>Portfolio</SectionTag>
-
-            <h2
-              className="
-                mt-4
-                font-syne
-                text-[clamp(36px,5vw,64px)]
-                font-extrabold
-                leading-[1]
-                tracking-[-0.05em]
-              "
-            >
-              Réalisations<br />
-              sélectionnées
-            </h2>
-          </FadeUp>
-
-          <FadeUp delay={0.1}>
-            <Button href="/portfolio" variant="ghost">
-              Tout voir →
-            </Button>
-          </FadeUp>
+    <section className="band">
+      <div className="wrap">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="title-lg max-w-[14ch]">Réalisations sélectionnées</h2>
+          <Button href="/portfolio">Tout le portfolio</Button>
         </div>
-
-        {/* =================================================
-            GRID
-        ================================================= */}
-
-        <StaggerContainer className="grid gap-5 md:grid-cols-3">
-
-          {/* Featured */}
-          <StaggerItem className="md:col-span-2">
-            <ProjectCard
-              project={featured}
-              featured
-            />
-          </StaggerItem>
-
-          {/* Right top */}
-          {rest.slice(0, 1).map((project) => (
-            <StaggerItem key={project.id}>
-              <ProjectCard project={project} />
-            </StaggerItem>
-          ))}
-
-          {/* Bottom */}
-          {rest.slice(1, 3).map((project) => (
-            <StaggerItem key={project.id}>
-              <ProjectCard project={project} />
-            </StaggerItem>
-          ))}
-
-        </StaggerContainer>
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-3">
+          <ProjectCard project={first} wide />
+          {rest.map((p) => <ProjectCard key={p.id} project={p} />)}
+        </div>
       </div>
     </section>
   );

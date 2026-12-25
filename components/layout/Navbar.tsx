@@ -1,177 +1,87 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/content";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { Button } from "@/components/ui/index";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center justify-between px-6 md:px-12 lg:px-20 glass-nav ${
-          scrolled ? "shadow-lg" : ""
-        }`}
-        style={{ transition: "box-shadow 0.3s ease" }}
-      >
-        {/* Logo */}
-        <Link
-          href="/"
-          className="font-syne font-extrabold text-xl tracking-[0.12em] text-gradient-white flex-shrink-0"
-        >
+    <header className="sticky top-0 z-50 bg-brand text-white">
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" onClick={close} className="font-display text-2xl font-extrabold tracking-tight">
           KANORA
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8 list-none">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
+        <nav aria-label="Navigation principale" className="hidden lg:block">
+          <ul className="flex gap-8">
+            {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="relative text-sm tracking-wide transition-colors duration-200"
-                  style={{
-                    color: isActive ? "var(--k-text)" : "var(--k-text2)",
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = "var(--k-text)")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = isActive
-                      ? "var(--k-text)"
-                      : "var(--k-text2)")
-                  }
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="block py-3 decoration-sun decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
                 >
                   {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-px"
-                      style={{ background: "var(--k-accent)" }}
-                    />
-                  )}
                 </Link>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </nav>
 
-        {/* Right side: ThemeToggle + CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium tracking-wide transition-all duration-300 hover:brightness-110 hover:-translate-y-px"
-            style={{
-              background: "linear-gradient(135deg, var(--k-accent), #8B5CF6)",
-              boxShadow: "0 4px 20px var(--k-glow)",
-            }}
-          >
+          <Button href="/contact" variant="sun" className="hidden min-h-11 py-2 sm:inline-flex">
             Démarrer un projet
-          </Link>
-        </div>
-
-        {/* Mobile: ThemeToggle + Hamburger */}
-        <div className="md:hidden flex items-center gap-2">
-          <ThemeToggle />
+          </Button>
           <button
-            onClick={() => setMenuOpen((v) => !v)}
-            className="flex flex-col gap-[6px] p-2 z-50 relative"
-            aria-label="Menu"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-white/15 lg:hidden"
           >
-            <span
-              className="block w-6 h-0.5 transition-all duration-300"
-              style={{
-                background: "var(--k-text)",
-                transform: menuOpen ? "rotate(45deg) translateY(8px)" : "none",
-              }}
-            />
-            <span
-              className="block w-6 h-0.5 transition-all duration-300"
-              style={{
-                background: "var(--k-text)",
-                opacity: menuOpen ? 0 : 1,
-              }}
-            />
-            <span
-              className="block w-6 h-0.5 transition-all duration-300"
-              style={{
-                background: "var(--k-text)",
-                transform: menuOpen ? "rotate(-45deg) translateY(-8px)" : "none",
-              }}
-            />
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
           </button>
         </div>
-      </nav>
+      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-10"
-            style={{
-              background: "var(--k-bg)",
-              backdropFilter: "blur(20px)",
-            }}
-          >
-            {NAV_LINKS.map((link, i) => (
-              <motion.div
-                key={link.href}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ delay: i * 0.06, duration: 0.3 }}
-              >
-                <Link
-                  href={link.href}
-                  className="font-syne font-extrabold text-4xl tracking-tight transition-colors duration-200"
-                  style={{ color: "var(--k-text)" }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = "var(--k-accent)")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = "var(--k-text)")
-                  }
-                >
-                  {link.label}
-                </Link>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
-            >
+      <nav
+        id="menu-mobile"
+        aria-label="Menu mobile"
+        hidden={!open}
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-brand lg:hidden"
+      >
+        <ul className="wrap flex flex-col pt-6 pb-12">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href} className="border-b border-white/25">
               <Link
-                href="/contact"
-                className="mt-4 px-8 py-3 rounded-xl text-white font-medium text-lg"
-                style={{ background: "linear-gradient(135deg, var(--k-accent), #8B5CF6)" }}
+                href={link.href}
+                onClick={close}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="block py-5 font-display text-4xl font-bold tracking-tight aria-[current=page]:text-sun"
               >
-                Démarrer un projet →
+                {link.label}
               </Link>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }
