@@ -1,65 +1,18 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
-import { STATS } from "@/data/content";
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const step = value / 60;
-    const timer = setInterval(() => {
-      start = Math.min(start + step, value);
-      setCount(Math.round(start));
-      if (start >= value) clearInterval(timer);
-    }, 20);
-    return () => clearInterval(timer);
-  }, [inView, value]);
-
-  return (
-    <span ref={ref} className="font-syne font-extrabold text-gradient leading-none block"
-      style={{ fontSize: "clamp(40px, 5vw, 60px)" }}>
-      {count}{suffix}
-    </span>
-  );
-}
+import { SHOW_STATS, STATS } from "@/data/content";
 
 export default function StatsSection() {
+  if (!SHOW_STATS) return null;
+
   return (
-    <div
-      className="border-y px-6 md:px-12 lg:px-20 py-0"
-      style={{
-        background: "var(--k-bg2)",
-        borderColor: "var(--k-border)",
-      }}
-    >
-      <div className="container-k">
-        <div className="grid grid-cols-2 lg:grid-cols-4">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center justify-center text-center py-12 px-6"
-              style={{
-                borderRight: i < STATS.length - 1 ? "1px solid var(--k-border)" : "none",
-                // On mobile, 2 col grid — reset right border for col 2
-              }}
-            >
-              <Counter value={stat.value} suffix={stat.suffix} />
-              <span
-                className="mt-2 text-xs tracking-[0.08em] uppercase font-medium"
-                style={{ color: "var(--k-text2)" }}
-              >
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <section aria-label="KANORA en chiffres" className="border-b border-line">
+      <dl className="wrap grid grid-cols-2 gap-8 py-14 lg:grid-cols-4">
+        {STATS.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse">
+            <dt className="text-muted">{s.label}</dt>
+            <dd className="font-display text-5xl font-bold tracking-tight md:text-6xl">{s.value}{s.suffix}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

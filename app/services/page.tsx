@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import { SectionTag, FadeUp, Button } from "@/components/ui/index";
+import Image from "next/image";
+import { Check } from "lucide-react";
+import { CtaSection, ProcessSection } from "@/components/sections/HomeSections";
+import { Button, PageHero } from "@/components/ui/index";
 
 export const metadata: Metadata = {
   title: "Services",
+  description: "Branding et création, sites web et produits digitaux, assistants IA et automatisation.",
 };
 
 const serviceDetails = [
   {
     id: "branding",
-    tag: "Service 01",
     title: "Branding & Création",
     description:
       "Votre identité visuelle est la première impression que vous laissez. Nous la construisons pour inspirer, rassurer et convertir — avec précision et un sens aigu de l'esthétique.",
@@ -25,7 +26,6 @@ const serviceDetails = [
   },
   {
     id: "web",
-    tag: "Service 02",
     title: "Web & Digital",
     description:
       "Des sites web qui ne se contentent pas d'exister — ils performent. Chaque pixel est pensé pour guider, convaincre et convertir vos visiteurs en clients.",
@@ -40,7 +40,6 @@ const serviceDetails = [
   },
   {
     id: "ia",
-    tag: "Service 03",
     title: "IA & Automation",
     description:
       "L'intelligence artificielle devient un avantage concurrentiel. Nous déployons des solutions IA sur mesure qui automatisent et amplifient vos opérations.",
@@ -55,134 +54,104 @@ const serviceDetails = [
   },
 ];
 
+/* Illustrations des trois métiers */
+
+function BrandingVisual() {
+  return (
+    <div className="grid h-full grid-cols-2 gap-4 bg-sun p-6 md:p-10">
+      {["/projects/Vision3.jpg", "/projects/Vision4.jpg"].map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt="Visuel de la ligne graphique Vision Cargo"
+          width={800}
+          height={800}
+          sizes="(min-width: 1024px) 25vw, 45vw"
+          className={`aspect-[4/5] w-full rounded-lg object-cover ${i ? "self-end" : "self-start"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+function WebVisual() {
+  return (
+    <div aria-hidden className="relative h-full overflow-hidden bg-brand p-6 pb-0 md:p-10 md:pb-0">
+      <div className="h-full overflow-hidden rounded-t-xl bg-white text-night">
+        <div className="flex gap-1.5 border-b border-black/10 p-3">
+          {[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-night/25" />)}
+        </div>
+        <div className="p-6 md:p-8">
+          <p className="font-display text-3xl leading-none font-bold tracking-tight md:text-4xl">Votre site, prêt à convaincre.</p>
+          <span className="mt-5 inline-block rounded-full bg-brand px-4 py-2 text-sm text-white">Prendre contact</span>
+          <div className="mt-7 grid grid-cols-3 gap-3">
+            <span className="aspect-[3/4] rounded-lg bg-sun" />
+            <span className="aspect-[3/4] rounded-lg bg-[#cfc8ff]" />
+            <span className="aspect-[3/4] rounded-lg bg-night" />
+          </div>
+        </div>
+      </div>
+      <div className="absolute right-4 bottom-0 w-28 rounded-t-2xl border-4 border-b-0 border-night bg-white p-3 text-night md:right-6 md:w-36">
+        <p className="font-display text-xs leading-tight font-bold md:text-base">Votre site, prêt à convaincre.</p>
+        <span className="mt-3 block h-5 rounded-full bg-brand" />
+        <span className="mt-3 block h-24 rounded-t-lg bg-sun" />
+      </div>
+    </div>
+  );
+}
+
+function AiVisual() {
+  const bubble = "max-w-[85%] rounded-2xl px-4 py-3";
+  return (
+    <div className="flex h-full flex-col justify-center gap-3 bg-night p-6 text-white md:p-10">
+      <p className={`${bubble} self-end rounded-br-sm bg-brand`}>Bonjour, livrez-vous à Douala ?</p>
+      <p className={`${bubble} self-start rounded-bl-sm bg-white text-night`}>
+        Bonjour ! Oui, sous 48 h. Voulez-vous une estimation du prix ?
+      </p>
+      <p className={`${bubble} self-end rounded-br-sm bg-brand`}>Oui, pour un colis de 12 kg.</p>
+      <p className={`${bubble} self-start rounded-bl-sm bg-white text-night`}>
+        C&apos;est noté. Je prépare le devis et je préviens l&apos;équipe.
+      </p>
+      <p className="mt-3 text-sm text-white/70">Exemple de conversation avec un assistant IA</p>
+    </div>
+  );
+}
+
+const visuals: Record<string, React.ReactNode> = {
+  branding: <BrandingVisual />,
+  web: <WebVisual />,
+  ia: <AiVisual />,
+};
+
 export default function ServicesPage() {
   return (
     <>
-      <Navbar />
+      <PageHero title="Branding, web et IA, sur mesure">
+        Trois expertises complémentaires pour construire, lancer et faire grandir votre
+        présence digitale.
+      </PageHero>
 
-      <main className="overflow-hidden">
-
-        {/* =========================
-            HERO
-        ========================= */}
-        <section className="bg-k-bg px-6 pt-[140px] pb-20 md:px-12 lg:px-20">
-
-          <div className="container-k">
-            <FadeUp>
-
-              <SectionTag>Nos Services</SectionTag>
-
-              <h1
-                className="
-                  mt-5
-                  font-syne
-                  font-extrabold
-                  tracking-[-0.05em]
-                  leading-[0.95]
-                  text-[clamp(52px,8vw,100px)]
-                "
-              >
-                Solutions<br />
-                <span className="text-gradient">premium</span><br />
-                sur mesure
-              </h1>
-
-              <p className="mt-6 max-w-[540px] text-lg leading-[1.8] text-white/60">
-                Trois pôles d&apos;expertise complémentaires pour construire,
-                lancer et scaler votre présence digitale avec impact.
-              </p>
-
-            </FadeUp>
+      {serviceDetails.map((s, i) => (
+        <section key={s.id} id={s.id} className="grid border-b border-line lg:grid-cols-2">
+          <div className={`min-h-[24rem] lg:min-h-[38rem] ${i % 2 ? "lg:order-2" : ""}`}>{visuals[s.id]}</div>
+          <div className="flex flex-col justify-center px-[clamp(1.25rem,5vw,4rem)] py-14 lg:py-20">
+            <h2 className="title-lg">{s.title}</h2>
+            <p className="mt-5 max-w-[36rem] text-lg">{s.description}</p>
+            <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {s.deliverables.map((d) => (
+                <li key={d} className="flex gap-3">
+                  <Check aria-hidden size={20} className="mt-1 shrink-0 text-link" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <Button href="/contact" className="mt-9 self-start">Demander un devis</Button>
           </div>
         </section>
+      ))}
 
-        {/* =========================
-            SERVICES
-        ========================= */}
-        <section className="bg-k-bg2 px-6 pb-32 md:px-12 lg:px-20">
-
-          <div className="container-k flex flex-col gap-6 pt-6">
-
-            {serviceDetails.map((s, i) => (
-              <FadeUp key={s.id} delay={i * 0.1}>
-
-                <div
-                  id={s.id}
-                  className="
-                    grid
-                    items-center
-                    gap-14
-                    rounded-2xl
-                    border
-                    border-white/10
-                    bg-white/[0.03]
-                    p-10
-                    backdrop-blur-xl
-                    transition-all
-                    duration-500
-                    hover:-translate-y-2
-                    hover:border-violet-400/30
-                    md:grid-cols-2
-                    md:p-14
-                  "
-                >
-
-                  {/* LEFT */}
-                  <div>
-                    <SectionTag>{s.tag}</SectionTag>
-
-                    <h2 className="mt-4 mb-5 font-syne text-4xl font-extrabold leading-[1.1] tracking-tight">
-                      {s.title}
-                    </h2>
-
-                    <p className="mb-8 text-white/60 leading-[1.8]">
-                      {s.description}
-                    </p>
-
-                    <Button href="/contact" variant="primary">
-                      Demander un devis
-                    </Button>
-                  </div>
-
-                  {/* RIGHT */}
-                  <div className="grid grid-cols-2 gap-3">
-
-                    {s.deliverables.map((d) => (
-                      <div
-                        key={d}
-                        className="
-                          rounded-xl
-                          border
-                          border-white/10
-                          bg-white/[0.02]
-                          p-4
-                          transition
-                          hover:border-violet-400/30
-                        "
-                      >
-                        <p className="mb-1 text-[11px] uppercase tracking-widest text-white/40">
-                          Livrable
-                        </p>
-
-                        <p className="text-sm text-white">
-                          {d}
-                        </p>
-                      </div>
-                    ))}
-
-                  </div>
-
-                </div>
-
-              </FadeUp>
-            ))}
-
-          </div>
-        </section>
-
-      </main>
-
-      <Footer />
+      <ProcessSection />
+      <CtaSection />
     </>
   );
 }
